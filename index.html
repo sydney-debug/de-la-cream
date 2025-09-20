@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>De La Cream - Business Park, Restaurant & Hotel | Busia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hero-bg {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .gallery-filter-btn {
+            color: #6b7280;
+        }
+        .gallery-filter-btn.active {
+            background-color: #fbbf24;
+            color: #1f2937;
+            font-weight: 600;
+        }
+        .gallery-filter-btn:hover {
+            background-color: #fde68a;
+            color: #1f2937;
+        }
+        .gallery-item {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .gallery-item.hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full flex items-center justify-center shadow-lg">
+                        <span class="text-gray-900 font-bold text-lg">DC</span>
+                    </div>
+                    <span class="text-2xl font-bold text-gray-800">De La Cream</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-yellow-600 transition duration-300">Home</a>
+                    <a href="#rooms" class="text-gray-700 hover:text-yellow-600 transition duration-300">Rooms</a>
+                    <a href="#business" class="text-gray-700 hover:text-yellow-600 transition duration-300">Business Park</a>
+                    <a href="#restaurant" class="text-gray-700 hover:text-yellow-600 transition duration-300">Restaurant</a>
+                    <a href="#contact" class="text-gray-700 hover:text-yellow-600 transition duration-300">Contact</a>
+                    <div id="authButtons" class="flex space-x-4">
+                        <button onclick="showLoginModal()" class="text-gray-700 hover:text-yellow-600 transition duration-300">Sign In</button>
+                        <button onclick="showRegisterModal()" class="bg-yellow-500 text-gray-900 px-4 py-2 rounded-lg hover:bg-yellow-400 transition duration-300 font-semibold">Sign Up</button>
+                    </div>
+                    <div id="userMenu" class="hidden flex items-center space-x-4">
+                        <span id="welcomeUser" class="text-gray-700"></span>
+                        <button onclick="showProfileModal()" class="text-gray-700 hover:text-yellow-600 transition duration-300">Profile</button>
+                        <button id="adminBtn" onclick="showAdminPanel()" class="hidden bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600 transition duration-300">Admin</button>
+                        <button onclick="logout()" class="text-gray-700 hover:text-red-600 transition duration-300">Logout</button>
+                    </div>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden fixed inset-0 bg-white z-40 pt-20">
+        <div class="flex flex-col space-y-4 px-4">
+            <a href="#home" class="text-gray-700 text-lg py-2">Home</a>
+            <a href="#rooms" class="text-gray-700 text-lg py-2">Rooms</a>
+            <a href="#business" class="text-gray-700 text-lg py-2">Business Park</a>
+            <a href="#restaurant" class="text-gray-700 text-lg py-2">Restaurant</a>
+            <a href="#contact" class="text-gray-700 text-lg py-2">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-16">
+        <div class="max-w-7xl mx-auto px-4 text-center text-white">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 fade-in">De La Cream</h1>
+            <p class="text-xl md:text-2xl mb-4 fade-in">Business Park • Restaurant • Hotel</p>
+            <p class="text-lg mb-8 max-w-2xl mx-auto fade-in">Experience luxury and convenience at Busia's premier destination. Located near ATC along Busia-Kisumu highway.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in">
+                <button onclick="showBookingModal()" class="bg-yellow-400 text-gray-900 px-8 py-3 rounded-full font-semibold hover:bg-yellow-300 transition duration-300 shadow-lg">Book Now</button>
+                <button onclick="scrollToSection('restaurant')" class="border-2 border-yellow-400 text-yellow-400 px-8 py-3 rounded-full font-semibold hover:bg-yellow-400 hover:text-gray-900 transition duration-300">View Menu</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Gallery</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Explore our beautiful rooms, delicious cuisine, and elegant spaces.</p>
+            </div>
+            
+            <div class="flex justify-center mb-8">
+                <div class="bg-white rounded-lg p-1 shadow-lg">
+                    <button onclick="filterGallery('all')" class="gallery-filter-btn active px-6 py-2 rounded-lg transition duration-300">All</button>
+                    <button onclick="filterGallery('rooms')" class="gallery-filter-btn px-6 py-2 rounded-lg transition duration-300">Rooms</button>
+                    <button onclick="filterGallery('food')" class="gallery-filter-btn px-6 py-2 rounded-lg transition duration-300">Food</button>
+                    <button onclick="filterGallery('facilities')" class="gallery-filter-btn px-6 py-2 rounded-lg transition duration-300">Facilities</button>
+                </div>
+            </div>
+            
+            <div id="galleryGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gallery items will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Luxury Accommodations</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Choose from our selection of beautifully appointed rooms, each designed for comfort and elegance.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Standard Room -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center relative overflow-hidden">
+                        <!-- Building lights effect -->
+                        <div class="absolute inset-0">
+                            <div class="absolute top-4 left-4 w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></div>
+                            <div class="absolute top-4 right-4 w-2 h-2 bg-yellow-400 rounded-full animate-pulse" style="animation-delay: 0.5s;"></div>
+                            <div class="absolute bottom-4 left-4 w-2 h-2 bg-yellow-400 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+                            <div class="absolute bottom-4 right-4 w-2 h-2 bg-yellow-400 rounded-full animate-pulse" style="animation-delay: 1.5s;"></div>
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-orange-400 rounded-full animate-pulse" style="animation-delay: 0.25s;"></div>
+                        </div>
+                        <div class="text-center text-white">
+                            <svg class="w-16 h-16 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/>
+                            </svg>
+                            <h3 class="text-xl font-bold">Standard Room</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <span class="text-2xl font-bold text-yellow-600">KSh 3,500</span>
+                            <span class="text-gray-500">/night</span>
+                        </div>
+                        <ul class="text-gray-600 mb-6 space-y-2">
+                            <li>• Queen-size bed</li>
+                            <li>• Private bathroom</li>
+                            <li>• Free Wi-Fi</li>
+                            <li>• Air conditioning</li>
+                            <li>• Flat-screen TV</li>
+                        </ul>
+                        <button onclick="bookRoom('Standard Room', 3500)" class="w-full bg-yellow-500 text-gray-900 py-2 rounded-lg hover:bg-yellow-400 transition duration-300 font-semibold">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- Deluxe Room -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center relative overflow-hidden">
+                        <!-- Building lights effect -->
+                        <div class="absolute inset-0">
+                            <div class="absolute top-3 left-6 w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></div>
+                            <div class="absolute top-3 right-6 w-2 h-2 bg-yellow-400 rounded-full animate-pulse" style="animation-delay: 0.3s;"></div>
+                            <div class="absolute top-8 left-3 w-2 h-2 bg-orange-400 rounded-full animate-pulse" style="animation-delay: 0.8s;"></div>
+                            <div class="absolute top-8 right-3 w-2 h-2 bg-orange-400 rounded-full animate-pulse" style="animation-delay: 1.2s;"></div>
+                            <div class="absolute bottom-3 left-6 w-2 h-2 bg-yellow-400 rounded-full animate-pulse" style="animation-delay: 1.5s;"></div>
+                            <div class="absolute bottom-3 right-6 w-2 h-2 bg-yellow-400 rounded-full animate-pulse" style="animation-delay: 0.7s;"></div>
+                        </div>
+                        <div class="text-center text-white">
+                            <svg class="w-16 h-16 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <h3 class="text-xl font-bold">Deluxe Room</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <span class="text-2xl font-bold text-yellow-600">KSh 5,500</span>
+                            <span class="text-gray-500">/night</span>
+                        </div>
+                        <ul class="text-gray-600 mb-6 space-y-2">
+                            <li>• King-size bed</li>
+                            <li>• Luxury bathroom with bathtub</li>
+                            <li>• Mini-bar & coffee maker</li>
+                            <li>• Balcony with garden view</li>
+                            <li>• Premium amenities</li>
+                        </ul>
+                        <button onclick="bookRoom('Deluxe Room', 5500)" class="w-full bg-yellow-500 text-gray-900 py-2 rounded-lg hover:bg-yellow-400 transition duration-300 font-semibold">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- Executive Suite -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center relative overflow-hidden">
+                        <!-- Building lights effect - more luxurious -->
+                        <div class="absolute inset-0">
+                            <div class="absolute top-2 left-4 w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></div>
+                            <div class="absolute top-2 right-4 w-3 h-3 bg-yellow-400 rounded-full animate-pulse" style="animation-delay: 0.2s;"></div>
+                            <div class="absolute top-6 left-8 w-2 h-2 bg-orange-400 rounded-full animate-pulse" style="animation-delay: 0.6s;"></div>
+                            <div class="absolute top-6 right-8 w-2 h-2 bg-orange-400 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+                            <div class="absolute bottom-6 left-8 w-2 h-2 bg-yellow-400 rounded-full animate-pulse" style="animation-delay: 1.4s;"></div>
+                            <div class="absolute bottom-6 right-8 w-2 h-2 bg-yellow-400 rounded-full animate-pulse" style="animation-delay: 0.4s;"></div>
+                            <div class="absolute bottom-2 left-4 w-3 h-3 bg-orange-400 rounded-full animate-pulse" style="animation-delay: 1.8s;"></div>
+                            <div class="absolute bottom-2 right-4 w-3 h-3 bg-orange-400 rounded-full animate-pulse" style="animation-delay: 0.8s;"></div>
+                        </div>
+                        <div class="text-center text-white">
+                            <svg class="w-16 h-16 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            <h3 class="text-xl font-bold">Executive Suite</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <span class="text-2xl font-bold text-yellow-600">KSh 8,500</span>
+                            <span class="text-gray-500">/night</span>
+                        </div>
+                        <ul class="text-gray-600 mb-6 space-y-2">
+                            <li>• Separate living area</li>
+                            <li>• Jacuzzi & premium bathroom</li>
+                            <li>• Kitchenette</li>
+                            <li>• Private terrace</li>
+                            <li>• Concierge service</li>
+                        </ul>
+                        <button onclick="bookRoom('Executive Suite', 8500)" class="w-full bg-yellow-500 text-gray-900 py-2 rounded-lg hover:bg-yellow-400 transition duration-300 font-semibold">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Park Section -->
+    <section id="business" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Business Park & Conference</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Professional spaces designed for productivity and success.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Office Spaces -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-6a1 1 0 00-1-1H9a1 1 0 00-1 1v6a1 1 0 01-1 1H4a1 1 0 110-2V4zm3 8a1 1 0 011-1h4a1 1 0 011 1v4H7v-4z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">Office Spaces</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6">Fully furnished office spaces with modern amenities for rent.</p>
+                    <ul class="text-gray-600 mb-6 space-y-2">
+                        <li>• High-speed internet</li>
+                        <li>• 24/7 security</li>
+                        <li>• Parking available</li>
+                        <li>• Meeting rooms access</li>
+                    </ul>
+                    <div class="mb-4">
+                        <span class="text-2xl font-bold text-yellow-600">From KSh 15,000</span>
+                        <span class="text-gray-500">/month</span>
+                    </div>
+                    <button onclick="rentOffice()" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition duration-300">Inquire Now</button>
+                </div>
+
+                <!-- Board Room -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">Board Room</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6">Professional meeting space for conferences and presentations.</p>
+                    <ul class="text-gray-600 mb-6 space-y-2">
+                        <li>• Seats up to 20 people</li>
+                        <li>• Projector & AV equipment</li>
+                        <li>• Catering available</li>
+                        <li>• Air conditioned</li>
+                    </ul>
+                    <div class="mb-4">
+                        <span class="text-2xl font-bold text-yellow-600">KSh 2,500</span>
+                        <span class="text-gray-500">/hour</span>
+                    </div>
+                    <button onclick="bookBoardRoom()" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition duration-300">Book Room</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurant Section -->
+    <section id="restaurant" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Restaurant & Dining</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Savor exquisite cuisine in our elegant dining space.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Main Courses -->
+                <div class="bg-gray-50 rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">🍽️ Main Courses</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span>Grilled Tilapia</span>
+                            <span class="font-semibold">KSh 1,200</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Beef Steak</span>
+                            <span class="font-semibold">KSh 1,800</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Chicken Curry</span>
+                            <span class="font-semibold">KSh 1,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Vegetarian Pasta</span>
+                            <span class="font-semibold">KSh 800</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Beverages -->
+                <div class="bg-gray-50 rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">🥤 Beverages</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span>Fresh Juice</span>
+                            <span class="font-semibold">KSh 300</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Coffee</span>
+                            <span class="font-semibold">KSh 200</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Soft Drinks</span>
+                            <span class="font-semibold">KSh 150</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Wine (Glass)</span>
+                            <span class="font-semibold">KSh 500</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desserts -->
+                <div class="bg-gray-50 rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">🍰 Desserts</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span>Chocolate Cake</span>
+                            <span class="font-semibold">KSh 400</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Ice Cream</span>
+                            <span class="font-semibold">KSh 250</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Fruit Salad</span>
+                            <span class="font-semibold">KSh 300</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Tiramisu</span>
+                            <span class="font-semibold">KSh 450</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-800 text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Contact Us</h2>
+                <p class="text-gray-300 max-w-2xl mx-auto">Get in touch with us for reservations and inquiries.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Get In Touch</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <svg class="w-6 h-6 text-yellow-400 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>Near ATC, Busia-Kisumu Highway, Busia</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-6 h-6 text-yellow-400 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                            </svg>
+                            <span>+254 700 123 456</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-6 h-6 text-yellow-400 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                            </svg>
+                            <span>info@delacream.co.ke</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Send Message</h3>
+                    <form id="contactForm" class="space-y-4">
+                        <input type="text" placeholder="Your Name" class="w-full px-4 py-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:border-yellow-400 focus:outline-none">
+                        <input type="email" placeholder="Your Email" class="w-full px-4 py-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:border-yellow-400 focus:outline-none">
+                        <textarea placeholder="Your Message" rows="4" class="w-full px-4 py-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:border-yellow-400 focus:outline-none"></textarea>
+                        <button type="submit" class="w-full bg-yellow-500 text-gray-900 py-3 rounded-lg hover:bg-yellow-400 transition duration-300 font-semibold">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-md w-full max-h-screen overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800">Book Your Stay</h3>
+                    <button onclick="closeBookingModal()" class="text-gray-500 hover:text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <form id="bookingForm" class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 mb-2">Room Type</label>
+                        <select id="roomType" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-yellow-400 focus:outline-none">
+                            <option value="">Select Room Type</option>
+                            <option value="Standard Room">Standard Room - KSh 3,500/night</option>
+                            <option value="Deluxe Room">Deluxe Room - KSh 5,500/night</option>
+                            <option value="Executive Suite">Executive Suite - KSh 8,500/night</option>
+                        </select>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2">Check-in</label>
+                            <input type="date" id="checkinDate" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-yellow-400 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Check-out</label>
+                            <input type="date" id="checkoutDate" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-yellow-400 focus:outline-none">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">Guests</label>
+                        <select id="guests" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-yellow-400 focus:outline-none">
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">Full Name</label>
+                        <input type="text" id="guestName" placeholder="Enter your full name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-yellow-400 focus:outline-none">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">Phone Number</label>
+                        <input type="tel" id="guestPhone" placeholder="+254 700 000 000" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-yellow-400 focus:outline-none">
+                    </div>
+                    
+                    <div id="totalCost" class="bg-gray-50 p-4 rounded-lg">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold">Total Cost:</span>
+                            <span id="totalAmount" class="text-2xl font-bold text-yellow-600">KSh 0</span>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">Payment Method</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="radio" name="paymentMethod" value="mpesa" class="mr-2">
+                                <span>M-Pesa</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="paymentMethod" value="visa" class="mr-2">
+                                <span>Visa/Mastercard</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-yellow-500 text-gray-900 py-3 rounded-lg hover:bg-yellow-400 transition duration-300 font-semibold">Proceed to Payment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-md w-full">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800">Sign In</h3>
+                    <button onclick="closeLoginModal()" class="text-gray-500 hover:text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <form id="loginForm" class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 mb-2">Email</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-yellow-400 focus:outline-none">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-yellow-400 focus:outline-none">
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-yellow-500 text-gray-900 py-3 rounded-lg hover:bg-yellow-400 transition duration-300 font-semibold">Sign In</button>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <p class="text-gray-600">Don't have an account? <button onclick="switchToRegister()" class="text-yellow-600 hover:text-yellow-700 font-semibold">Sign Up</button></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-md w-full">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800">Create Account</h3>
+                    <button onclick="closeRegisterModal()" class="text-gray-500 hover:text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <form id="registerForm" class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 mb-2">Full Name</label>
+                        <input type="text" id="registerName" placeholder="Enter your full name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-yellow-400 focus:outline-none">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">Email</label>
+                        <input type="email" id="registerEmail" placeholder="Enter your email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-yellow-400 focus:outline-none">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">Phone Number</label>
+                        <input type="tel" id="registerPhone" placeholder="+254 700 000 000" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-yellow-400 focus:outline-none">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">Password</label>
+                        <input type="password" id="registerPassword" placeholder="Create a password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-yellow-400 focus:outline-none">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">Confirm Password</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm your password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-yellow-400 focus:outline-none">
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-yellow-500 text-gray-900 py-3 rounded-lg hover:bg-yellow-400 transition duration-300 font-semibold">Create Account</button>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <p class="text-gray-600">Already have an account? <button onclick="switchToLogin()" class="text-yellow-600 hover:text-yellow-700 font-semibold">Sign In</button></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-md w-full">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800">My Profile</h3>
+                    <button onclick="closeProfileModal()" class="text-gray-500 hover:text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="text-center mb-6">
+                    <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">👤</span>
+                    </div>
+                    <h4 id="profileName" class="text-xl font-bold text-gray-800"></h4>
+                    <p id="profileEmail" class="text-gray-600"></p>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h5 class="font-semibold text-gray-800 mb-2">Account Information</h5>
+                        <p class="text-sm text-gray-600">Phone: <span id="profilePhone"></span></p>
+                        <p class="text-sm text-gray-600">Member since: <span id="profileJoined"></span></p>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h5 class="font-semibold text-gray-800 mb-2">Booking History</h5>
+                        <p class="text-sm text-gray-600">Total bookings: <span id="totalBookings">0</span></p>
+                        <p class="text-sm text-gray-600">Last booking: <span id="lastBooking">None</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div id="adminModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-4xl w-full max-h-screen overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800">Admin Panel</h3>
+                    <button onclick="closeAdminPanel()" class="text-gray-500 hover:text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Upload Photos Section -->
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">Upload Photos</h4>
+                        
+                        <form id="photoUploadForm" class="space-y-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Photo Title</label>
+                                <input type="text" id="photoTitle" placeholder="Enter photo title" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-yellow-400 focus:outline-none">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-2">Category</label>
+                                <select id="photoCategory" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-yellow-400 focus:outline-none">
+                                    <option value="rooms">Rooms</option>
+                                    <option value="food">Food</option>
+                                    <option value="facilities">Facilities</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-2">Photo URL</label>
+                                <input type="url" id="photoUrl" placeholder="Enter photo URL (https://...)" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-yellow-400 focus:outline-none">
+                                <p class="text-sm text-gray-500 mt-1">Note: For demo purposes, use publicly accessible image URLs</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-2">Description</label>
+                                <textarea id="photoDescription" placeholder="Enter photo description" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-yellow-400 focus:outline-none"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-yellow-500 text-gray-900 py-3 rounded-lg hover:bg-yellow-400 transition duration-300 font-semibold">Add Photo</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Manage Photos Section -->
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">Manage Photos</h4>
+                        <div id="adminPhotoList" class="space-y-4 max-h-96 overflow-y-auto">
+                            <!-- Admin photo list will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-md w-full">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800">Payment</h3>
+                    <button onclick="closePaymentModal()" class="text-gray-500 hover:text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div id="mpesaPayment" class="hidden">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">📱</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">M-Pesa Payment</h4>
+                        <p class="text-gray-600">Enter your M-Pesa number to complete payment</p>
+                    </div>
+                    
+                    <form id="mpesaForm" class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2">M-Pesa Number</label>
+                            <input type="tel" id="mpesaNumber" placeholder="254700000000" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-green-400 focus:outline-none">
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <div class="flex justify-between">
+                                <span>Amount to Pay:</span>
+                                <span id="mpesaAmount" class="font-bold text-green-600"></span>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition duration-300">Send Payment Request</button>
+                    </form>
+                </div>
+                
+                <div id="visaPayment" class="hidden">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">💳</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">Card Payment</h4>
+                        <p class="text-gray-600">Enter your card details securely</p>
+                    </div>
+                    
+                    <form id="visaForm" class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2">Card Number</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-blue-400 focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Expiry</label>
+                                <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-blue-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">CVV</label>
+                                <input type="text" id="cardCvv" placeholder="123" maxlength="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-blue-400 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Cardholder Name</label>
+                            <input type="text" id="cardName" placeholder="John Doe" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-blue-400 focus:outline-none">
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <div class="flex justify-between">
+                                <span>Amount to Pay:</span>
+                                <span id="visaAmount" class="font-bold text-blue-600"></span>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition duration-300">Pay Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // User authentication and data storage
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('delaCreamUsers')) || [];
+        let galleryPhotos = JSON.parse(localStorage.getItem('delaCreamGallery')) || [
+            {
+                id: 1,
+                title: "Luxury Suite Bedroom",
+                category: "rooms",
+                url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23f3f4f6'/%3E%3Crect x='50' y='100' width='300' height='150' fill='%23374151' rx='10'/%3E%3Crect x='70' y='120' width='260' height='110' fill='%23fbbf24' rx='5'/%3E%3Ctext x='200' y='180' text-anchor='middle' fill='%23374151' font-size='16' font-family='Arial'%3ELuxury Suite%3C/text%3E%3C/svg%3E",
+                description: "Spacious luxury suite with king-size bed"
+            },
+            {
+                id: 2,
+                title: "Grilled Tilapia Special",
+                category: "food",
+                url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23f9fafb'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%23fbbf24'/%3E%3Cpath d='M160 150 Q200 120 240 150 Q200 180 160 150' fill='%23374151'/%3E%3Ctext x='200' y='250' text-anchor='middle' fill='%23374151' font-size='14' font-family='Arial'%3EGrilled Tilapia%3C/text%3E%3C/svg%3E",
+                description: "Fresh grilled tilapia with local spices"
+            },
+            {
+                id: 3,
+                title: "Conference Room",
+                category: "facilities",
+                url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23f3f4f6'/%3E%3Crect x='50' y='120' width='300' height='60' fill='%23374151' rx='30'/%3E%3Crect x='180' y='80' width='40' height='40' fill='%23fbbf24' rx='20'/%3E%3Ctext x='200' y='250' text-anchor='middle' fill='%23374151' font-size='14' font-family='Arial'%3EConference Room%3C/text%3E%3C/svg%3E",
+                description: "Modern conference room with AV equipment"
+            }
+        ];
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthState();
+            loadGallery();
+        });
+
+        // Check authentication state
+        function checkAuthState() {
+            const savedUser = localStorage.getItem('delaCreamCurrentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showUserMenu();
+            }
+        }
+
+        // Show user menu
+        function showUserMenu() {
+            document.getElementById('authButtons').classList.add('hidden');
+            document.getElementById('userMenu').classList.remove('hidden');
+            document.getElementById('welcomeUser').textContent = `Welcome, ${currentUser.name}`;
+            
+            // Show admin button if user is admin
+            if (currentUser.email === 'admin@delacream.co.ke') {
+                document.getElementById('adminBtn').classList.remove('hidden');
+            }
+        }
+
+        // Show auth buttons
+        function showAuthButtons() {
+            document.getElementById('authButtons').classList.remove('hidden');
+            document.getElementById('userMenu').classList.add('hidden');
+            document.getElementById('adminBtn').classList.add('hidden');
+        }
+
+        // Login modal functions
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+
+        function showRegisterModal() {
+            document.getElementById('registerModal').classList.remove('hidden');
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.add('hidden');
+        }
+
+        function switchToRegister() {
+            closeLoginModal();
+            showRegisterModal();
+        }
+
+        function switchToLogin() {
+            closeRegisterModal();
+            showLoginModal();
+        }
+
+        // Profile modal functions
+        function showProfileModal() {
+            if (!currentUser) return;
+            
+            document.getElementById('profileName').textContent = currentUser.name;
+            document.getElementById('profileEmail').textContent = currentUser.email;
+            document.getElementById('profilePhone').textContent = currentUser.phone;
+            document.getElementById('profileJoined').textContent = new Date(currentUser.joinDate).toLocaleDateString();
+            
+            document.getElementById('profileModal').classList.remove('hidden');
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profileModal').classList.add('hidden');
+        }
+
+        // Admin panel functions
+        function showAdminPanel() {
+            if (!currentUser || currentUser.email !== 'admin@delacream.co.ke') {
+                alert('Access denied. Admin privileges required.');
+                return;
+            }
+            
+            document.getElementById('adminModal').classList.remove('hidden');
+            loadAdminPhotoList();
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminModal').classList.add('hidden');
+        }
+
+        // Authentication handlers
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Check for admin account
+            if (email === 'admin@delacream.co.ke' && password === 'admin123') {
+                currentUser = {
+                    id: 'admin',
+                    name: 'Administrator',
+                    email: 'admin@delacream.co.ke',
+                    phone: '+254 700 123 456',
+                    joinDate: new Date().toISOString()
+                };
+            } else {
+                // Check regular users
+                const user = users.find(u => u.email === email && u.password === password);
+                if (!user) {
+                    alert('Invalid email or password');
+                    return;
+                }
+                currentUser = user;
+            }
+            
+            localStorage.setItem('delaCreamCurrentUser', JSON.stringify(currentUser));
+            showUserMenu();
+            closeLoginModal();
+            alert('Welcome back, ' + currentUser.name + '!');
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const phone = document.getElementById('registerPhone').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (!name || !email || !phone || !password || !confirmPassword) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            if (users.find(u => u.email === email)) {
+                alert('Email already registered');
+                return;
+            }
+            
+            const newUser = {
+                id: Date.now().toString(),
+                name,
+                email,
+                phone,
+                password,
+                joinDate: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('delaCreamUsers', JSON.stringify(users));
+            
+            currentUser = newUser;
+            localStorage.setItem('delaCreamCurrentUser', JSON.stringify(currentUser));
+            
+            showUserMenu();
+            closeRegisterModal();
+            alert('Account created successfully! Welcome, ' + name + '!');
+        });
+
+        // Logout function
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('delaCreamCurrentUser');
+            showAuthButtons();
+            alert('You have been logged out successfully.');
+        }
+
+        // Gallery functions
+        function loadGallery() {
+            const galleryGrid = document.getElementById('galleryGrid');
+            galleryGrid.innerHTML = '';
+            
+            galleryPhotos.forEach(photo => {
+                const photoElement = document.createElement('div');
+                photoElement.className = `gallery-item bg-white rounded-xl shadow-lg overflow-hidden card-hover`;
+                photoElement.setAttribute('data-category', photo.category);
+                
+                photoElement.innerHTML = `
+                    <div class="h-48 bg-gray-200 flex items-center justify-center overflow-hidden">
+                        <img src="${photo.url}" alt="${photo.title}" class="w-full h-full object-cover" 
+                             onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'400\\' height=\\'300\\' viewBox=\\'0 0 400 300\\'%3E%3Crect width=\\'400\\' height=\\'300\\' fill=\\'%23f3f4f6\\'/%3E%3Ctext x=\\'200\\' y=\\'150\\' text-anchor=\\'middle\\' fill=\\'%23374151\\' font-size=\\'16\\' font-family=\\'Arial\\'%3EImage not available%3C/text%3E%3C/svg%3E'; this.alt='Image not available';">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">${photo.title}</h3>
+                        <p class="text-gray-600 text-sm">${photo.description}</p>
+                        <span class="inline-block mt-2 px-3 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">${photo.category}</span>
+                    </div>
+                `;
+                
+                galleryGrid.appendChild(photoElement);
+            });
+        }
+
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const buttons = document.querySelectorAll('.gallery-filter-btn');
+            
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter items
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // Admin photo management
+        document.getElementById('photoUploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!currentUser || currentUser.email !== 'admin@delacream.co.ke') {
+                alert('Access denied');
+                return;
+            }
+            
+            const title = document.getElementById('photoTitle').value;
+            const category = document.getElementById('photoCategory').value;
+            const url = document.getElementById('photoUrl').value;
+            const description = document.getElementById('photoDescription').value;
+            
+            if (!title || !url || !description) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            const newPhoto = {
+                id: Date.now(),
+                title,
+                category,
+                url,
+                description
+            };
+            
+            galleryPhotos.push(newPhoto);
+            localStorage.setItem('delaCreamGallery', JSON.stringify(galleryPhotos));
+            
+            loadGallery();
+            loadAdminPhotoList();
+            
+            // Reset form
+            this.reset();
+            
+            alert('Photo added successfully!');
+        });
+
+        function loadAdminPhotoList() {
+            const adminPhotoList = document.getElementById('adminPhotoList');
+            adminPhotoList.innerHTML = '';
+            
+            galleryPhotos.forEach(photo => {
+                const photoItem = document.createElement('div');
+                photoItem.className = 'bg-white p-4 rounded-lg border';
+                photoItem.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <img src="${photo.url}" alt="${photo.title}" class="w-16 h-16 object-cover rounded"
+                             onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'64\\' height=\\'64\\' viewBox=\\'0 0 64 64\\'%3E%3Crect width=\\'64\\' height=\\'64\\' fill=\\'%23f3f4f6\\'/%3E%3Ctext x=\\'32\\' y=\\'32\\' text-anchor=\\'middle\\' fill=\\'%23374151\\' font-size=\\'10\\' font-family=\\'Arial\\'%3ENo Image%3C/text%3E%3C/svg%3E';">
+                        <div class="flex-1">
+                            <h5 class="font-semibold text-gray-800">${photo.title}</h5>
+                            <p class="text-sm text-gray-600">${photo.category}</p>
+                        </div>
+                        <button onclick="deletePhoto(${photo.id})" class="bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600 transition duration-300">Delete</button>
+                    </div>
+                `;
+                adminPhotoList.appendChild(photoItem);
+            });
+        }
+
+        function deletePhoto(photoId) {
+            if (!currentUser || currentUser.email !== 'admin@delacream.co.ke') {
+                alert('Access denied');
+                return;
+            }
+            
+            if (confirm('Are you sure you want to delete this photo?')) {
+                galleryPhotos = galleryPhotos.filter(photo => photo.id !== photoId);
+                localStorage.setItem('delaCreamGallery', JSON.stringify(galleryPhotos));
+                
+                loadGallery();
+                loadAdminPhotoList();
+                
+                alert('Photo deleted successfully!');
+            }
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Update navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                scrollToSection(targetId);
+            });
+        });
+
+        // Room prices
+        const roomPrices = {
+            'Standard Room': 3500,
+            'Deluxe Room': 5500,
+            'Executive Suite': 8500
+        };
+
+        // Show booking modal
+        function showBookingModal() {
+            document.getElementById('bookingModal').classList.remove('hidden');
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('checkinDate').min = today;
+            document.getElementById('checkoutDate').min = today;
+        }
+
+        // Close booking modal
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.add('hidden');
+        }
+
+        // Book specific room
+        function bookRoom(roomType, price) {
+            showBookingModal();
+            document.getElementById('roomType').value = roomType;
+            calculateTotal();
+        }
+
+        // Calculate total cost
+        function calculateTotal() {
+            const roomType = document.getElementById('roomType').value;
+            const checkinDate = document.getElementById('checkinDate').value;
+            const checkoutDate = document.getElementById('checkoutDate').value;
+            
+            if (roomType && checkinDate && checkoutDate) {
+                const checkin = new Date(checkinDate);
+                const checkout = new Date(checkoutDate);
+                const nights = Math.ceil((checkout - checkin) / (1000 * 60 * 60 * 24));
+                
+                if (nights > 0) {
+                    const roomPrice = roomPrices[roomType];
+                    const total = roomPrice * nights;
+                    document.getElementById('totalAmount').textContent = `KSh ${total.toLocaleString()}`;
+                } else {
+                    document.getElementById('totalAmount').textContent = 'KSh 0';
+                }
+            }
+        }
+
+        // Add event listeners for date changes
+        document.getElementById('roomType').addEventListener('change', calculateTotal);
+        document.getElementById('checkinDate').addEventListener('change', function() {
+            const checkinDate = this.value;
+            document.getElementById('checkoutDate').min = checkinDate;
+            calculateTotal();
+        });
+        document.getElementById('checkoutDate').addEventListener('change', calculateTotal);
+
+        // Handle booking form submission
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const roomType = document.getElementById('roomType').value;
+            const checkinDate = document.getElementById('checkinDate').value;
+            const checkoutDate = document.getElementById('checkoutDate').value;
+            const guestName = document.getElementById('guestName').value;
+            const guestPhone = document.getElementById('guestPhone').value;
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked');
+            
+            if (!roomType || !checkinDate || !checkoutDate || !guestName || !guestPhone || !paymentMethod) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            const totalAmount = document.getElementById('totalAmount').textContent;
+            
+            // Show payment modal
+            document.getElementById('paymentModal').classList.remove('hidden');
+            
+            if (paymentMethod.value === 'mpesa') {
+                document.getElementById('mpesaPayment').classList.remove('hidden');
+                document.getElementById('visaPayment').classList.add('hidden');
+                document.getElementById('mpesaAmount').textContent = totalAmount;
+            } else {
+                document.getElementById('visaPayment').classList.remove('hidden');
+                document.getElementById('mpesaPayment').classList.add('hidden');
+                document.getElementById('visaAmount').textContent = totalAmount;
+            }
+        });
+
+        // Close payment modal
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.add('hidden');
+        }
+
+        // Handle M-Pesa payment
+        document.getElementById('mpesaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const mpesaNumber = document.getElementById('mpesaNumber').value;
+            
+            if (!mpesaNumber) {
+                alert('Please enter your M-Pesa number');
+                return;
+            }
+            
+            // Simulate payment processing
+            alert('Payment request sent to ' + mpesaNumber + '. Please check your phone and enter your M-Pesa PIN to complete the payment.');
+            closePaymentModal();
+            closeBookingModal();
+        });
+
+        // Handle Visa payment
+        document.getElementById('visaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const cardNumber = document.getElementById('cardNumber').value;
+            const cardExpiry = document.getElementById('cardExpiry').value;
+            const cardCvv = document.getElementById('cardCvv').value;
+            const cardName = document.getElementById('cardName').value;
+            
+            if (!cardNumber || !cardExpiry || !cardCvv || !cardName) {
+                alert('Please fill in all card details');
+                return;
+            }
+            
+            // Simulate payment processing
+            alert('Payment successful! Your booking has been confirmed. You will receive a confirmation email shortly.');
+            closePaymentModal();
+            closeBookingModal();
+        });
+
+        // Format card number input
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+        });
+
+        // Format card expiry input
+        document.getElementById('cardExpiry').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        // Office rental inquiry
+        function rentOffice() {
+            alert('Thank you for your interest in our office spaces! Please call +254 700 123 456 or email info@delacream.co.ke for more information and to schedule a viewing.');
+        }
+
+        // Board room booking
+        function bookBoardRoom() {
+            alert('To book our board room, please call +254 700 123 456 or email info@delacream.co.ke. We will help you check availability and arrange your meeting space.');
+        }
+
+        // Contact form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you within 24 hours.');
+            this.reset();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98219fdd96e4f047',t:'MTc1ODM3NDQ3MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
